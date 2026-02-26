@@ -10,6 +10,19 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
+import { readFileSync } from "fs";
+import { fileURLToPath } from "url";
+import { dirname, join } from "path";
+
+// Resolve o diretório atual para leitura do README em ESM
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+
+// Lê o README.md em tempo de inicialização
+const README_CONTENT = readFileSync(
+  join(__dirname, "..", "README.md"),
+  "utf-8",
+);
 
 // ─── Tipos de Resposta da API ViaCEP ──────────────────────────────────────────
 
@@ -316,6 +329,29 @@ server.tool(
       };
     }
   },
+);
+
+// ─── Resource: Documentação (README.md) ─────────────────────────────────────
+
+server.resource(
+  "readme",
+  "viacep://docs/readme",
+  {
+    description:
+      "Documentação completa do ViaCEP Brasil MCP Server: ferramentas disponíveis, " +
+      "instalação, configuração em clientes MCP (VS Code, Claude, Cursor), " +
+      "exemplos de uso e referência da API ViaCEP.",
+    mimeType: "text/markdown",
+  },
+  async (_uri) => ({
+    contents: [
+      {
+        uri: "viacep://docs/readme",
+        mimeType: "text/markdown",
+        text: README_CONTENT,
+      },
+    ],
+  }),
 );
 
 // ─── Inicialização do transporte stdio ────────────────────────────────────────
