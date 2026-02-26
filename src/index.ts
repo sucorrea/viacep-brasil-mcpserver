@@ -7,12 +7,12 @@
  * Documentação da API: https://viacep.com.br/
  */
 
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
-import { readFileSync } from "fs";
-import { fileURLToPath } from "url";
-import { dirname, join } from "path";
 
 // Resolve o diretório atual para leitura do README em ESM
 const __filename = fileURLToPath(import.meta.url);
@@ -233,17 +233,20 @@ const server = new McpServer({
 
 // ─── Tool 1: Buscar endereço por CEP ─────────────────────────────────────────
 
-server.tool(
+server.registerTool(
   "buscar_endereco_por_cep",
-  "Consulta informações completas de um endereço brasileiro a partir do CEP (Código de Endereçamento Postal). " +
-    "Retorna logradouro, bairro, cidade, estado, região, DDD, IBGE, GIA e SIAFI. " +
-    "O CEP pode ser informado com ou sem hífen (ex: 01001-000 ou 01001000).",
   {
-    cep: z
-      .string()
-      .describe(
-        "CEP a ser consultado. Pode ser informado com ou sem hífen (ex: 01001-000 ou 01001000). Deve conter 8 dígitos numéricos.",
-      ),
+    description:
+      "Consulta informações completas de um endereço brasileiro a partir do CEP (Código de Endereçamento Postal). " +
+      "Retorna logradouro, bairro, cidade, estado, região, DDD, IBGE, GIA e SIAFI. " +
+      "O CEP pode ser informado com ou sem hífen (ex: 01001-000 ou 01001000).",
+    inputSchema: {
+      cep: z
+        .string()
+        .describe(
+          "CEP a ser consultado. Pode ser informado com ou sem hífen (ex: 01001-000 ou 01001000). Deve conter 8 dígitos numéricos.",
+        ),
+    },
   },
   async ({ cep }) => {
     try {
@@ -276,31 +279,34 @@ server.tool(
 
 // ─── Tool 2: Buscar CEP por endereço ─────────────────────────────────────────
 
-server.tool(
+server.registerTool(
   "buscar_cep_por_endereco",
-  "Pesquisa CEPs brasileiros a partir de informações de endereço: UF (sigla do estado), " +
-    "cidade e logradouro (nome da rua/avenida/etc). " +
-    "Retorna até 50 CEPs correspondentes, ordenados pela proximidade do nome do logradouro. " +
-    "Útil quando o CEP não é conhecido mas o endereço sim.",
   {
-    uf: z
-      .string()
-      .length(2)
-      .describe(
-        "Sigla do estado brasileiro com 2 letras maiúsculas (ex: SP, RJ, RS, MG, BA).",
-      ),
-    cidade: z
-      .string()
-      .min(3)
-      .describe(
-        "Nome da cidade/município. Mínimo de 3 caracteres. Exemplo: 'São Paulo', 'Porto Alegre', 'Rio de Janeiro'.",
-      ),
-    logradouro: z
-      .string()
-      .min(3)
-      .describe(
-        "Nome do logradouro (rua, avenida, praça, etc). Mínimo de 3 caracteres. Exemplo: 'Paulista', 'Domingos José'.",
-      ),
+    description:
+      "Pesquisa CEPs brasileiros a partir de informações de endereço: UF (sigla do estado), " +
+      "cidade e logradouro (nome da rua/avenida/etc). " +
+      "Retorna até 50 CEPs correspondentes, ordenados pela proximidade do nome do logradouro. " +
+      "Útil quando o CEP não é conhecido mas o endereço sim.",
+    inputSchema: {
+      uf: z
+        .string()
+        .length(2)
+        .describe(
+          "Sigla do estado brasileiro com 2 letras maiúsculas (ex: SP, RJ, RS, MG, BA).",
+        ),
+      cidade: z
+        .string()
+        .min(3)
+        .describe(
+          "Nome da cidade/município. Mínimo de 3 caracteres. Exemplo: 'São Paulo', 'Porto Alegre', 'Rio de Janeiro'.",
+        ),
+      logradouro: z
+        .string()
+        .min(3)
+        .describe(
+          "Nome do logradouro (rua, avenida, praça, etc). Mínimo de 3 caracteres. Exemplo: 'Paulista', 'Domingos José'.",
+        ),
+    },
   },
   async ({ uf, cidade, logradouro }) => {
     try {
