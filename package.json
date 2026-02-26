@@ -1,5 +1,5 @@
 {
-  "name": "viacep-brasil-mcpserver",
+  "name": "@sucorrea/viacep-brasil-mcpserver",
   "version": "1.0.0",
   "description": "MCP Server para a API ViaCEP - Consulta de CEP e endereços do Brasil",
   "main": "build/index.js",
@@ -13,6 +13,7 @@
     "start": "node build/index.js",
     "inspector": "npx @modelcontextprotocol/inspector node build/index.js"
   },
+  "private": false,
   "keywords": [
     "mcp",
     "viacep",
@@ -20,7 +21,11 @@
     "brasil",
     "endereco"
   ],
-  "author": "",
+  "author": {
+    "name": "Sueli Correa",
+    "email": "oliver.sueli@gmail.com",
+    "url": ""
+  },
   "license": "MIT",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.0",
@@ -29,5 +34,16 @@
   "devDependencies": {
     "@types/node": "^22.0.0",
     "typescript": "^5.7.0"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sucorrea/viacep-brasil-mcpserver.git"
+  },
+  "homepage": "https://github.com/sucorrea/viacep-brasil-mcpserver#readme",
+  "bugs": {
+    "url": "https://github.com/sucorrea/viacep-brasil-mcpserver/issues"
   }
 }

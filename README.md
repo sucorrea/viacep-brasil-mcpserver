@@ -8,6 +8,7 @@
 O **ViaCEP Brasil MCP Server** conecta ferramentas de IA à API gratuita [ViaCEP](https://viacep.com.br/), permitindo consultar CEPs e endereços de todo o Brasil via linguagem natural.
 
 Com ele, agentes de IA, assistentes e chatbots podem:
+
 - Recuperar o endereço completo a partir de um CEP
 - Descobrir o CEP de um endereço a partir de estado, cidade e logradouro
 - Validar e enriquecer dados de endereço brasileiro com informações do IBGE, DDD, SIAFI e GIA
@@ -20,13 +21,14 @@ Com ele, agentes de IA, assistentes e chatbots podem:
 
 Consulta informações completas de um endereço brasileiro a partir do CEP.
 
-| Parâmetro | Tipo   | Obrigatório | Descrição |
-|-----------|--------|-------------|-----------|
+| Parâmetro | Tipo   | Obrigatório | Descrição                                                           |
+| --------- | ------ | ----------- | ------------------------------------------------------------------- |
 | `cep`     | string | ✅ Sim      | CEP com 8 dígitos, com ou sem hífen (ex: `01001-000` ou `01001000`) |
 
 **Retorna:** CEP formatado, logradouro, complemento, unidade, bairro, localidade, UF, estado, região, DDD, código IBGE, GIA e SIAFI.
 
 **Exemplo de resposta:**
+
 ```
 ✅ Endereço encontrado para o CEP 01001000:
 
@@ -48,15 +50,16 @@ Consulta informações completas de um endereço brasileiro a partir do CEP.
 
 Pesquisa CEPs brasileiros a partir de informações de endereço. Retorna até **50 resultados**, ordenados por proximidade do nome do logradouro.
 
-| Parâmetro    | Tipo   | Obrigatório | Descrição |
-|--------------|--------|-------------|-----------|
+| Parâmetro    | Tipo   | Obrigatório | Descrição                                                 |
+| ------------ | ------ | ----------- | --------------------------------------------------------- |
 | `uf`         | string | ✅ Sim      | Sigla do estado com 2 letras (ex: `SP`, `RJ`, `RS`, `MG`) |
-| `cidade`     | string | ✅ Sim      | Nome da cidade — mínimo de 3 caracteres |
-| `logradouro` | string | ✅ Sim      | Nome do logradouro/rua — mínimo de 3 caracteres |
+| `cidade`     | string | ✅ Sim      | Nome da cidade — mínimo de 3 caracteres                   |
+| `logradouro` | string | ✅ Sim      | Nome do logradouro/rua — mínimo de 3 caracteres           |
 
 **Retorna:** lista de CEPs com logradouro, bairro e cidade correspondentes.
 
 **Exemplo de resposta:**
+
 ```
 Busca por: Paulista, São Paulo/SP
 
@@ -148,6 +151,7 @@ Ou com Docker:
 ### Claude Desktop
 
 Edite o arquivo de configuração:
+
 - **macOS:** `~/Library/Application Support/Claude/claude_desktop_config.json`
 - **Windows:** `%APPDATA%\Claude\claude_desktop_config.json`
 
@@ -217,6 +221,7 @@ npx @modelcontextprotocol/inspector node build/index.js
 ```
 
 Configure no Inspector:
+
 - **Transport:** `stdio`
 - **Command:** `node`
 - **Args:** `build/index.js`
@@ -316,12 +321,13 @@ docker build -t viacep-brasil-mcpserver:1.0.0 .
 
 Este servidor consome a API pública e gratuita [ViaCEP](https://viacep.com.br/).
 
-| Endpoint | Descrição |
-|----------|-----------|
-| `GET https://viacep.com.br/ws/{cep}/json/` | Retorna endereço completo a partir do CEP |
+| Endpoint                                                        | Descrição                                   |
+| --------------------------------------------------------------- | ------------------------------------------- |
+| `GET https://viacep.com.br/ws/{cep}/json/`                      | Retorna endereço completo a partir do CEP   |
 | `GET https://viacep.com.br/ws/{UF}/{cidade}/{logradouro}/json/` | Retorna lista de CEPs por endereço (até 50) |
 
 **Tratamento de erros:**
+
 - CEP com formato inválido → HTTP `400 Bad Request`
 - CEP válido mas inexistente → `{ "erro": "true" }`
 - Cidade ou logradouro com menos de 3 caracteres → HTTP `400 Bad Request`
@@ -332,13 +338,13 @@ Este servidor consome a API pública e gratuita [ViaCEP](https://viacep.com.br/)
 
 ## Tecnologias
 
-| Tecnologia | Versão | Uso |
-|-----------|--------|-----|
-| [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk) | 1.x | Framework do servidor MCP |
-| [Zod](https://zod.dev/) | 3.x | Validação de esquemas dos parâmetros |
-| TypeScript | 5.7+ | Linguagem de desenvolvimento |
-| Node.js | 22+ | Runtime (recomendado) / 18+ (mínimo) |
-| Docker | — | Containerização (opcional) |
+| Tecnologia                                                                   | Versão | Uso                                  |
+| ---------------------------------------------------------------------------- | ------ | ------------------------------------ |
+| [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk) | 1.x    | Framework do servidor MCP            |
+| [Zod](https://zod.dev/)                                                      | 3.x    | Validação de esquemas dos parâmetros |
+| TypeScript                                                                   | 5.7+   | Linguagem de desenvolvimento         |
+| Node.js                                                                      | 22+    | Runtime (recomendado) / 18+ (mínimo) |
+| Docker                                                                       | —      | Containerização (opcional)           |
 
 ---
 
