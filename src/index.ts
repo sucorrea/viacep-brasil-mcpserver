@@ -339,7 +339,7 @@ server.registerTool(
 
 // ─── Resource: Documentação (README.md) ─────────────────────────────────────
 
-server.resource(
+server.registerResource(
   "readme",
   "viacep://docs/readme",
   {
