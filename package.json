@@ -1,0 +1,33 @@
+{
+  "name": "viacep-brasil-mcpserver",
+  "version": "1.0.0",
+  "description": "MCP Server para a API ViaCEP - Consulta de CEP e endereços do Brasil",
+  "main": "build/index.js",
+  "type": "module",
+  "bin": {
+    "viacep-brasil-mcpserver": "./build/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "start": "node build/index.js",
+    "inspector": "npx @modelcontextprotocol/inspector node build/index.js"
+  },
+  "keywords": [
+    "mcp",
+    "viacep",
+    "cep",
+    "brasil",
+    "endereco"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}
